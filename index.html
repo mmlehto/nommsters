@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#20211f" />
+    <title>Nommsters</title>
+    <script type="module" crossorigin src="./assets/index-DomaoenH.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CYXBFaPj.css">
+  </head>
+  <body>
+    <div id="app">
+      <main class="stage-shell"><div id="board" aria-label="Nommsters game board" aria-busy="true">
+        <div id="loading">
+          <strong>Nommsters</strong>
+          <span id="loading-message" role="status">Dealing your starter decks…</span>
+          <progress id="loading-progress" aria-label="Loading game" value="0" max="100"></progress>
+          <span id="loading-percent">0%</span>
+          <button type="button" id="retry-load" hidden>Try again</button>
+        </div>
+        <div class="screen-controls" inert>
+          <button id="random-decks" class="screen-button" type="button" title="Deal two different preconstructed decks">Random starter</button>
+          <button id="starters" class="screen-button" type="button">Choose decks</button>
+          <button id="cpu-mode" class="screen-button" type="button" aria-pressed="true" title="Let the CPU control Player 2 in this match">CPU on</button>
+          <button id="switch-seat" class="screen-button" type="button">Switch seat</button>
+          <button id="reset" class="screen-button" type="button" title="Restart with the same decks">Reset</button>
+          <button id="toggle-background" class="screen-button" type="button" aria-label="Festival background" aria-pressed="false" title="Toggle festival background" disabled>BG off</button>
+          <button id="mute-audio" class="screen-button" type="button" aria-pressed="false" title="Mute game sounds and background music">Mute audio</button>
+          <button id="fullscreen" class="screen-button" type="button" aria-label="Enter fullscreen">Fullscreen</button>
+        </div>
+        <div id="choice-controls" class="sr-only" role="group" aria-label="Available card choices" hidden></div>
+        <div id="match-announcement" class="sr-only" role="status" aria-live="polite"></div>
+        <div id="seat-fade" class="seat-fade" aria-hidden="true" hidden></div>
+      </div></main>
+    </div>
+  </body>
+</html>
