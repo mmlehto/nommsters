@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#20211f" />
     <title>Nommsters</title>
-    <script type="module" crossorigin src="./assets/index-DomaoenH.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CYXBFaPj.css">
+    <script type="module" crossorigin src="./assets/index-Dw_bAY2N.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CdHtRQPI.css">
   </head>
   <body>
     <div id="app">
@@ -19,14 +19,24 @@
           <button type="button" id="retry-load" hidden>Try again</button>
         </div>
         <div class="screen-controls" inert>
+          <button type="button" class="top-control" id="log-button" aria-expanded="false" aria-controls="game-log">Log</button>
+          <button type="button" class="top-control" id="menu-button" aria-expanded="false" aria-controls="game-menu">Menu</button>
+          <section id="game-log" class="board-drawer" hidden aria-label="Game log">
+            <h2>Game log</h2>
+            <ol id="log-entries" tabindex="0"></ol>
+          </section>
+          <nav class="board-drawer" id="game-menu" aria-label="Game controls" hidden>
           <button id="random-decks" class="screen-button" type="button" title="Deal two different preconstructed decks">Random starter</button>
           <button id="starters" class="screen-button" type="button">Choose decks</button>
+          <button id="stats" class="screen-button" type="button">Match stats</button>
           <button id="cpu-mode" class="screen-button" type="button" aria-pressed="true" title="Let the CPU control Player 2 in this match">CPU on</button>
           <button id="switch-seat" class="screen-button" type="button">Switch seat</button>
           <button id="reset" class="screen-button" type="button" title="Restart with the same decks">Reset</button>
           <button id="toggle-background" class="screen-button" type="button" aria-label="Festival background" aria-pressed="false" title="Toggle festival background" disabled>BG off</button>
+          <button id="guides" class="screen-button" type="button" aria-pressed="false">Board guides off</button>
           <button id="mute-audio" class="screen-button" type="button" aria-pressed="false" title="Mute game sounds and background music">Mute audio</button>
           <button id="fullscreen" class="screen-button" type="button" aria-label="Enter fullscreen">Fullscreen</button>
+          </nav>
         </div>
         <div id="choice-controls" class="sr-only" role="group" aria-label="Available card choices" hidden></div>
         <div id="match-announcement" class="sr-only" role="status" aria-live="polite"></div>
