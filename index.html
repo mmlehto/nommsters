@@ -5,15 +5,59 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#20211f" />
     <title>Nommsters</title>
-    <script type="module" crossorigin src="./assets/index-DJDEDIF8.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-C3wKjWJr.css">
+    <script type="module" crossorigin src="./assets/index-DB6xJ3I-.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-QNuFkr4S.css">
   </head>
   <body>
-    <div id="app">
+    <section id="login" hidden aria-label="Player sign-in">
+      <form id="player-login">
+        <div class="login-flags" aria-hidden="true"></div>
+        <h1>Nommsters</h1>
+        <div class="login-tabs">
+          <button type="button" id="login-tab">Sign in</button>
+          <button type="button" id="create-tab">New player</button>
+        </div>
+        <label>Player name<input id="player-name" maxlength="24" autocomplete="username" required spellcheck="false" autocapitalize="none"></label>
+        <label>Password<input id="player-password" type="password" autocomplete="current-password" required maxlength="256"></label>
+        <label id="legacy-save" hidden><input type="checkbox" checked> Keep the existing game on this browser</label>
+        <p id="login-error" role="alert"></p>
+        <button type="submit" id="enter-game">Sign in</button>
+        <p class="local-note">Saved in this browser only. Use a unique game password. There is no password recovery.</p>
+      </form>
+    </section>
+    <div id="app" hidden>
       <main class="stage-shell"><div id="board" aria-label="Nommsters game board" aria-busy="true">
+        <section id="home" aria-label="Main menu" hidden>
+          <div id="festival-map">
+            <div class="scenery" aria-hidden="true"></div>
+            <aside id="map-info" aria-live="polite"></aside>
+            <nav class="places" aria-label="Festival destinations"></nav>
+            <nav class="map-tools" aria-label="Festival options">
+              <button id="logout" title="Sign out">Sign out</button>
+              <button id="home-stats">Stats</button>
+              <button id="map-audio" aria-pressed="true">Sound on</button>
+            </nav>
+          </div>
+          <dialog id="destination" aria-labelledby="place-title">
+            <form method="dialog"><button class="map-close" aria-label="Close">&times;</button></form>
+            <div class="place-icon"></div><h2 id="place-title"></h2>
+            <section id="shop" hidden>
+              <p>Open your earned packs or try a free pack.</p>
+              <button id="pending-packs" hidden>Open earned pack</button>
+              <button id="free-pack">Free pack</button>
+            </section>
+            <section id="camp" hidden>
+              <p>Unlock cards, build decks and equip a team.</p>
+              <button id="collection">Collection</button>
+              <button id="my-decks">My decks</button>
+              <button id="pick-decks">Practice &middot; Choose both decks</button>
+            </section>
+            <section id="place-body"></section>
+          </dialog>
+        </section>
         <div id="loading">
           <strong>Nommsters</strong>
-          <span id="loading-message" role="status">Dealing your starter decks…</span>
+          <span id="loading-message" role="status">Opening the festival.</span>
           <progress id="loading-progress" aria-label="Loading game" value="0" max="100"></progress>
           <span id="loading-percent">0%</span>
           <button type="button" id="retry-load" hidden>Try again</button>
@@ -26,6 +70,7 @@
             <ol id="log-entries" tabindex="0"></ol>
           </section>
           <nav class="board-drawer" id="game-menu" aria-label="Game controls" hidden>
+          <button id="exit-match" class="screen-button" type="button">Exit to main menu</button>
           <button id="random-decks" class="screen-button" type="button" title="Deal two different preconstructed decks">Random starter</button>
           <button id="starters" class="screen-button" type="button">Choose decks</button>
           <button id="stats" class="screen-button" type="button">Match stats</button>
@@ -42,6 +87,6 @@
         <div id="match-announcement" class="sr-only" role="status" aria-live="polite"></div>
         <div id="seat-fade" class="seat-fade" aria-hidden="true" hidden></div>
       </div></main>
-    </div>
+    </div>
   </body>
 </html>
